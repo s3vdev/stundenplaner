@@ -1,0 +1,50 @@
+<ion-content [fullscreen]="true" class="time-picker-content" style="--background: #1a1a2e; background: #1a1a2e;">
+  <div class="time-picker-header">
+    <h2>{{ title }}</h2>
+    <button (click)="dismiss()" class="done-button">Fertig</button>
+  </div>
+  
+  <div class="time-input-container">
+    <!-- Stunden -->
+    <div class="time-input-group">
+      <button class="time-button plus" (click)="increaseHour()">
+        <i class="fas fa-plus"></i>
+      </button>
+      <div class="time-value-container">
+        <input 
+          type="text" 
+          [value]="formatHours()"
+          (input)="onHoursInput($event)"
+          class="time-input"
+          #hoursInput
+        />
+        <label>Stunden</label>
+      </div>
+      <button class="time-button minus" (click)="decreaseHour()">
+        <i class="fas fa-minus"></i>
+      </button>
+    </div>
+    
+    <div class="time-separator">:</div>
+    
+    <!-- Minuten -->
+    <div class="time-input-group">
+      <button class="time-button plus" (click)="increaseMinute()">
+        <i class="fas fa-plus"></i>
+      </button>
+      <div class="time-value-container">
+        <input 
+          type="text" 
+          [value]="formatMinutes()"
+          (input)="onMinutesInput($event)"
+          class="time-input"
+          #minutesInput
+        />
+        <label>Minuten</label>
+      </div>
+      <button class="time-button minus" (click)="decreaseMinute()">
+        <i class="fas fa-minus"></i>
+      </button>
+    </div>
+  </div>
+</ion-content>

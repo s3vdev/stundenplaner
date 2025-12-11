@@ -1,0 +1,84 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      Stundenplaner
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Stundenplaner</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="stats-container">
+    <!-- Today's Stats -->
+    <ion-card class="stat-card today-card">
+      <ion-card-header>
+        <ion-card-title>Heute</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="stat-value">{{ formatTime(totalHoursToday) }}</div>
+        <div class="stat-label">{{ todayEntries.length }} Eintrag{{ todayEntries.length !== 1 ? 'e' : '' }}</div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Week Stats -->
+    <ion-card class="stat-card week-card">
+      <ion-card-header>
+        <ion-card-title>Diese Woche</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="stat-value">{{ formatTime(totalHoursThisWeek) }}</div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Month Stats -->
+    <ion-card class="stat-card month-card">
+      <ion-card-header>
+        <ion-card-title>Dieser Monat</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="stat-value">{{ formatTime(totalHoursThisMonth) }}</div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="actions-container">
+    <ion-button expand="block" (click)="navigateToEntry()" class="action-button primary-button">
+      <i class="fas fa-plus-circle" slot="start"></i>
+      Neue Zeiterfassung
+    </ion-button>
+    
+    <ion-button expand="block" fill="outline" (click)="navigateToOverview()" class="action-button secondary-button">
+      <i class="fas fa-chart-bar" slot="start"></i>
+      Übersicht
+    </ion-button>
+  </div>
+
+  <!-- Today's Entries -->
+  <div class="entries-container" *ngIf="todayEntries.length > 0">
+    <h2 class="section-title">Heutige Einträge</h2>
+    <ion-list>
+      <ion-item *ngFor="let entry of todayEntries" button (click)="navigateToEntry(entry.id)" class="entry-item">
+        <ion-label>
+          <h2>{{ entry.startTime }} - {{ entry.endTime }}</h2>
+          <p>{{ formatTime(entry.totalHours) }} • Pause: {{ entry.breakDuration }} Min</p>
+        </ion-label>
+        <i class="fas fa-chevron-right" slot="end"></i>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <div class="empty-state" *ngIf="todayEntries.length === 0">
+    <i class="fas fa-clock empty-icon"></i>
+    <p>Noch keine Einträge für heute</p>
+    <ion-button fill="clear" (click)="navigateToEntry()">
+      Ersten Eintrag erstellen
+    </ion-button>
+  </div>
+</ion-content>
+

@@ -1,0 +1,20 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Datum wählen</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()" fill="clear">Fertig</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true" class="date-picker-content">
+  <div class="datetime-container">
+    <ion-datetime
+      [value]="datetimeValue"
+      presentation="date"
+      [max]="maxDate"
+      (ionChange)="onDateChange($event)"
+      class="dark-datetime"
+    ></ion-datetime>
+  </div>
+</ion-content>
+

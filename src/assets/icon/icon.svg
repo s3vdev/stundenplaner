@@ -1,0 +1,31 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#16213e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f3460;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background with rounded corners -->
+  <rect width="512" height="512" rx="102" ry="102" fill="url(#bgGradient)"/>
+  
+  <!-- Clock face -->
+  <circle cx="256" cy="256" r="140" fill="none" stroke="#00d4ff" stroke-width="16" opacity="0.3"/>
+  <circle cx="256" cy="256" r="120" fill="none" stroke="#00d4ff" stroke-width="12"/>
+  
+  <!-- Clock center -->
+  <circle cx="256" cy="256" r="10" fill="#00d4ff"/>
+  
+  <!-- Hour hand (pointing to 3) -->
+  <line x1="256" y1="256" x2="256" y2="180" stroke="#00d4ff" stroke-width="8" stroke-linecap="round" transform="rotate(45 256 256)"/>
+  
+  <!-- Minute hand (pointing to 12) -->
+  <line x1="256" y1="256" x2="256" y2="150" stroke="#00d4ff" stroke-width="6" stroke-linecap="round" transform="rotate(90 256 256)"/>
+  
+  <!-- Hour markers -->
+  <line x1="256" y1="140" x2="256" y2="120" stroke="#00d4ff" stroke-width="4" stroke-linecap="round"/>
+  <line x1="256" y1="372" x2="256" y2="392" stroke="#00d4ff" stroke-width="4" stroke-linecap="round"/>
+  <line x1="140" y1="256" x2="120" y2="256" stroke="#00d4ff" stroke-width="4" stroke-linecap="round"/>
+  <line x1="372" y1="256" x2="392" y2="256" stroke="#00d4ff" stroke-width="4" stroke-linecap="round"/>
+</svg>
+

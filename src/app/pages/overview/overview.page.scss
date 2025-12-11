@@ -1,0 +1,205 @@
+.overview-content {
+  --background: #1a1a2e;
+  
+  ion-toolbar {
+    --color: #ffffff;
+    --background: #16213e;
+  }
+  
+  ion-title {
+    color: #ffffff;
+  }
+}
+
+// Export popover - wider and no scroll
+::ng-deep {
+  .export-popover-custom {
+    --width: 320px;
+    --max-width: 320px;
+    
+    .popover-content {
+      overflow: hidden !important;
+      max-height: none !important;
+      width: 320px !important;
+    }
+    
+    .popover-wrapper {
+      overflow: hidden !important;
+      width: 320px !important;
+    }
+    
+    ion-list {
+      overflow: hidden !important;
+      max-height: none !important;
+    }
+  }
+}
+
+ion-header {
+  ion-toolbar {
+    --background: #16213e !important;
+    --color: #ffffff !important;
+    background: #16213e !important;
+  }
+}
+
+.period-selector {
+  margin: 16px;
+  --background: #16213e;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  
+  ion-segment-button {
+    --color: rgba(255, 255, 255, 0.6);
+    --color-checked: #00d4ff;
+    --indicator-color: #00d4ff;
+    --indicator-color-checked: #00d4ff;
+    
+    &.segment-button-checked {
+      --color: #00d4ff;
+      font-weight: 600;
+    }
+  }
+}
+
+.total-hours-card {
+  margin: 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  
+  ion-card-content {
+    text-align: center;
+    padding: 24px;
+  }
+}
+
+.total-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.total-value {
+  color: white;
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.total-subvalue {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+.charts-container {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chart-card {
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  margin: 0;
+  --background: #16213e;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  
+  ion-card-content {
+    padding: 16px;
+    height: 300px;
+  }
+}
+
+.entries-section {
+  padding: 16px;
+  margin-top: 16px;
+  
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 16px;
+    padding-left: 4px;
+  }
+  
+  ion-list {
+    --background: transparent;
+    background: transparent;
+    padding: 0;
+  }
+}
+
+.entry-item {
+  --background: #16213e;
+  --border-radius: 12px;
+  margin-bottom: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --inner-padding-end: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  
+  ion-label {
+    h2 {
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 16px;
+    }
+    
+    p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+      margin-top: 4px;
+      
+      &.notes {
+        font-style: italic;
+        margin-top: 8px;
+        color: #00d4ff;
+      }
+    }
+  }
+  
+  // Pfeil besser sichtbar machen
+  i.fa-chevron-right {
+    color: #00d4ff !important;
+    font-size: 18px !important;
+    opacity: 1 !important;
+    margin-left: 8px;
+  }
+}
+
+// Style for trash icon in ion-item-option
+ion-item-option {
+  i.fas.fa-trash {
+    font-size: 20px;
+    color: #ffffff;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  
+  .empty-icon {
+    font-size: 64px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+  }
+}
+

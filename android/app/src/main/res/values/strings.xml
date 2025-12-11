@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Stundenplaner</string>
+    <string name="title_activity_main">Stundenplaner</string>
+    <string name="package_name">com.stundenplaner.app</string>
+    <string name="custom_url_scheme">com.stundenplaner.app</string>
+</resources>

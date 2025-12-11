@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #1a1a2e;
+        }
+        .icon-container {
+            width: 512px;
+            height: 512px;
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border-radius: 20%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            border: 3px solid rgba(0, 212, 255, 0.3);
+        }
+        .clock-icon {
+            width: 280px;
+            height: 280px;
+            position: relative;
+        }
+        .clock-face {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.1);
+            border: 8px solid #00d4ff;
+            position: relative;
+        }
+        .clock-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: #00d4ff;
+            border-radius: 50%;
+        }
+        .hour-hand {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 6px;
+            height: 80px;
+            background: #00d4ff;
+            transform-origin: bottom center;
+            transform: translate(-50%, -100%) rotate(45deg);
+            border-radius: 3px;
+        }
+        .minute-hand {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 110px;
+            background: #00d4ff;
+            transform-origin: bottom center;
+            transform: translate(-50%, -100%) rotate(90deg);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="icon-container">
+        <div class="clock-icon">
+            <div class="clock-face">
+                <div class="hour-hand"></div>
+                <div class="minute-hand"></div>
+                <div class="clock-center"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

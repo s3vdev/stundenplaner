@@ -1,0 +1,208 @@
+.home-content {
+  --background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  
+  ion-toolbar {
+    --color: #ffffff;
+    --background: #16213e;
+  }
+  
+  ion-title {
+    color: #ffffff;
+  }
+}
+
+ion-header {
+  ion-toolbar {
+    --background: #16213e !important;
+    --color: #ffffff !important;
+    background: #16213e !important;
+  }
+}
+
+.stats-container {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  margin: 0;
+  min-height: 100px;
+  
+  ion-card-header {
+    padding-bottom: 8px;
+  }
+  
+  ion-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  ion-card-content {
+    padding-top: 0;
+  }
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #00d4ff;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.today-card {
+  --background: #16213e;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  
+  ion-card-title {
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.week-card {
+  --background: #16213e;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  
+  ion-card-title {
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.month-card {
+  --background: #16213e;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  
+  ion-card-title {
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.actions-container {
+  padding: 0 16px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.action-button {
+  --border-radius: 16px;
+  height: 64px;
+  font-weight: 600;
+  text-transform: none;
+  font-size: 15px;
+  margin: 0;
+  --color: #ffffff;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  white-space: normal;
+  line-height: 1.4;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  
+  i {
+    font-size: 22px;
+    margin-right: 12px;
+  }
+  
+  &.primary-button {
+    --background: #16213e;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+  
+  &.secondary-button {
+    --border-color: rgba(255, 255, 255, 0.2);
+    --background: #16213e;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.entries-container {
+  padding: 0 16px 24px;
+  
+  .section-title {
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-left: 4px;
+  }
+  
+  ion-list {
+    --background: transparent;
+    background: transparent;
+    padding: 0;
+  }
+}
+
+.entry-item {
+  --background: #16213e;
+  --border-radius: 12px;
+  margin-bottom: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --inner-padding-end: 0;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  
+  ion-label {
+    h2 {
+      font-weight: 600;
+      color: #ffffff;
+    }
+    
+    p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+    }
+  }
+  
+  // Pfeil besser sichtbar machen
+  i.fa-chevron-right {
+    color: #00d4ff !important;
+    font-size: 18px !important;
+    opacity: 1 !important;
+    margin-left: 8px;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  
+  .empty-icon {
+    font-size: 64px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+  
+  ion-button {
+    --color: #00d4ff;
+    font-weight: 600;
+  }
+}
+

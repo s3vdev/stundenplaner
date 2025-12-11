@@ -1,0 +1,116 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #1a1a2e;
+}
+
+ion-header {
+  ion-toolbar {
+    --background: #16213e;
+    --color: #ffffff;
+    --min-height: 56px;
+    padding: 0;
+  }
+  
+  ion-title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  
+  ion-button {
+    --color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.date-picker-content {
+  --background: #1a1a2e;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  padding: 0;
+  height: auto;
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+}
+
+.datetime-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #16213e;
+  
+  ion-datetime {
+    --background: #16213e;
+    background: #16213e;
+    width: 100%;
+    max-width: 100%;
+    display: block;
+  }
+}
+
+::ng-deep {
+  ion-datetime.dark-datetime {
+    background-color: #16213e !important;
+    color: #ffffff !important;
+    
+    // Month/Year selector
+    .datetime-month-year {
+      color: #ffffff !important;
+      font-size: 20px !important;
+      font-weight: 600 !important;
+    }
+    
+    // Navigation buttons
+    .datetime-navigation-button {
+      color: #ffffff !important;
+      font-size: 20px !important;
+    }
+    
+    // Calendar days
+    .calendar-day {
+      color: #ffffff !important;
+      font-size: 18px !important;
+      font-weight: 500 !important;
+      min-width: 48px !important;
+      min-height: 48px !important;
+      border-radius: 50% !important;
+    }
+    
+    .calendar-day-selected {
+      background-color: #00d4ff !important;
+      color: #000000 !important;
+      font-weight: 700 !important;
+    }
+    
+    .calendar-day-today {
+      border: 2px solid #00d4ff !important;
+    }
+    
+    // Weekday headers
+    .calendar-weekday {
+      color: rgba(255, 255, 255, 0.8) !important;
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      text-transform: uppercase !important;
+    }
+    
+    // All buttons
+    button {
+      color: #ffffff !important;
+    }
+    
+    // Calendar body
+    .calendar-body {
+      padding: 12px !important;
+    }
+  }
+}
+

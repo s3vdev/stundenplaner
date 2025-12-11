@@ -1,0 +1,52 @@
+{
+  "name": "stundenplaner",
+  "version": "1.0.0",
+  "description": "Stunden-Erfassungs-App mit Ionic",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx ionic serve --open",
+    "build": "npx ionic build",
+    "android": "npx ionic capacitor run android",
+    "sync": "npx ionic capacitor sync"
+  },
+  "dependencies": {
+    "@angular/animations": "^15.2.0",
+    "@angular/cdk": "^15.2.0",
+    "@angular/common": "^15.2.0",
+    "@angular/core": "^15.2.0",
+    "@angular/forms": "^15.2.0",
+    "@angular/platform-browser": "^15.2.0",
+    "@angular/platform-browser-dynamic": "^15.2.0",
+    "@angular/router": "^15.2.0",
+    "@capacitor/android": "7.4.4",
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/haptics": "^7.0.2",
+    "@capacitor/keyboard": "^7.0.3",
+    "@capacitor/status-bar": "^7.0.3",
+    "@fortawesome/fontawesome-free": "^6.4.0",
+    "@ionic/angular": "^7.0.0",
+    "@ionic/core": "^7.0.0",
+    "chart.js": "^3.9.1",
+    "jspdf": "^2.5.1",
+    "ng2-charts": "^4.1.1",
+    "rxjs": "~7.8.0",
+    "sweetalert2": "^11.26.4",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.12.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^15.2.0",
+    "@angular/cli": "^15.2.0",
+    "@angular/compiler": "^15.2.0",
+    "@angular/compiler-cli": "^15.2.0",
+    "@angular/language-service": "^15.2.0",
+    "@capacitor/cli": "^7.0.0",
+    "@ionic/angular-toolkit": "^9.0.0",
+    "@ionic/cli": "^7.1.0",
+    "@types/node": "^18.15.0",
+    "typescript": "~4.9.5"
+  },
+  "author": "",
+  "license": "ISC"
+}

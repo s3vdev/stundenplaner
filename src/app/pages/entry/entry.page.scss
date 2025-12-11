@@ -1,0 +1,238 @@
+.entry-content {
+  --background: #1a1a2e;
+  
+  ion-toolbar {
+    --color: #ffffff;
+    --background: #16213e;
+  }
+  
+  ion-title {
+    color: #ffffff;
+  }
+  
+  ion-back-button {
+    --color: #ffffff;
+  }
+}
+
+ion-header {
+  ion-toolbar {
+    --background: #16213e !important;
+    --color: #ffffff !important;
+    background: #16213e !important;
+  }
+}
+
+.form-container {
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-item {
+  --background: #16213e;
+  --border-radius: 12px;
+  margin-bottom: 16px;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --inner-padding-end: 0;
+  --min-height: 70px;
+  flex-direction: column;
+  align-items: stretch;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  
+  // Modernes Label-Styling
+  .form-label {
+    display: block !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    margin-bottom: 12px !important;
+    padding: 0 !important;
+    margin-top: 12px !important;
+  }
+  
+  ion-label:not(.form-label) {
+    display: none !important;
+  }
+  
+  ion-input, ion-textarea {
+    color: #ffffff !important;
+    --padding-start: 0;
+    --padding-end: 0;
+    margin-top: 0 !important;
+    
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 16px;
+    }
+  }
+  
+  ion-datetime-button {
+    color: #ffffff;
+  }
+  
+  // Icons in grau
+  i.fas {
+    color: #92949c !important;
+    font-size: 22px !important;
+    opacity: 0.8;
+    margin-left: 12px;
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+}
+
+// Input-Werte größer und besser gestylt - mit ::ng-deep für tiefere Selektoren
+// Nur für ion-input, nicht für ion-textarea (Notizen)
+::ng-deep {
+  .form-item {
+    // Nur Input-Felder (Datum, Zeit, Pause) - nicht Textarea
+    ion-input {
+      .native-input,
+      input {
+        font-size: 24px !important;
+        font-weight: 600 !important;
+        color: #ffffff !important;
+        line-height: 1.6 !important;
+        padding: 10px 0 !important;
+        letter-spacing: 0.5px;
+        text-align: right !important;
+      }
+    }
+    
+    // Textarea (Notizen) behält normale Größe
+    ion-textarea {
+      .native-textarea,
+      textarea {
+        font-size: 16px !important;
+        font-weight: 400 !important;
+        color: #ffffff !important;
+        line-height: 1.5 !important;
+      }
+    }
+  }
+}
+
+.calculated-hours-card {
+  margin: 24px 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  
+  ion-card-content {
+    padding: 24px;
+  }
+}
+
+.calculated-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.calculated-column {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.calculated-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.calculated-value {
+  color: white;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.calculated-subvalue {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+}
+
+.save-button {
+  --border-radius: 12px;
+  height: 50px;
+  font-weight: 600;
+  text-transform: none;
+  margin-top: 24px;
+  --color: #ffffff;
+}
+
+.delete-button {
+  --border-radius: 12px;
+  height: 50px;
+  font-weight: 600;
+  text-transform: none;
+  margin-top: 12px;
+  --color: #eb445a;
+  --border-color: #eb445a;
+}
+
+// Blur effect when modal is open
+.entry-content.modal-open {
+  filter: blur(6px);
+  transition: filter 0.3s ease;
+  pointer-events: none;
+}
+
+// Modal styles for date/time pickers
+::ng-deep {
+  .compact-date-modal {
+    --width: 95%;
+    --max-width: 450px;
+    --height: auto;
+    --max-height: 90vh;
+    --border-radius: 20px;
+    --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    
+    .modal-wrapper {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #1a1a2e;
+    }
+    
+    ion-backdrop {
+      background: rgba(0, 0, 0, 0.75) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+    }
+  }
+  
+  .compact-time-modal {
+    --width: 95%;
+    --max-width: 400px;
+    --height: auto;
+    --max-height: 75vh;
+    --border-radius: 20px;
+    --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    
+    .modal-wrapper {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #1a1a2e;
+    }
+    
+    ion-backdrop {
+      background: rgba(0, 0, 0, 0.75) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+    }
+  }
+}
+

@@ -1,0 +1,117 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="handleBackButton($event)">
+        <i class="fas fa-arrow-left"></i>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      {{ isEditMode ? 'Eintrag bearbeiten' : 'Neue Zeiterfassung' }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="entry-content">
+  <div class="form-container">
+    <!-- Date Input -->
+    <ion-item class="form-item" button (click)="openDatePicker()">
+      <ion-label class="form-label">Datum</ion-label>
+      <ion-input 
+        [value]="formatDateDisplay(date)" 
+        readonly
+        aria-label="Datum"
+      ></ion-input>
+      <i class="fas fa-calendar" slot="end"></i>
+    </ion-item>
+
+    <!-- Start Time -->
+    <ion-item class="form-item" button (click)="openStartTimePicker()">
+      <ion-label class="form-label">Start</ion-label>
+      <ion-input 
+        [value]="startTime || '--:--'" 
+        readonly
+        aria-label="Start"
+      ></ion-input>
+      <i class="fas fa-clock" slot="end"></i>
+    </ion-item>
+
+    <!-- End Time -->
+    <ion-item class="form-item" button (click)="openEndTimePicker()">
+      <ion-label class="form-label">Ende</ion-label>
+      <ion-input 
+        [value]="endTime || '--:--'" 
+        readonly
+        aria-label="Ende"
+      ></ion-input>
+      <i class="fas fa-clock" slot="end"></i>
+    </ion-item>
+
+    <!-- Break Duration -->
+    <ion-item class="form-item">
+      <ion-label class="form-label">Pause (Minuten)</ion-label>
+      <ion-input
+        type="number"
+        [(ngModel)]="breakDuration"
+        (ionInput)="calculateHours()"
+        placeholder="30"
+        min="0"
+        aria-label="Pause in Minuten"
+      ></ion-input>
+      <i class="fas fa-coffee" slot="end"></i>
+    </ion-item>
+
+    <!-- Calculated Hours Display -->
+    <ion-card class="calculated-hours-card">
+      <ion-card-content>
+        <div class="calculated-row">
+          <div class="calculated-column">
+            <div class="calculated-label">Zeit</div>
+            <div class="calculated-value">{{ formatTime(totalTimeHours) }}</div>
+            <div class="calculated-subvalue">{{ totalTimeHours.toFixed(2) }} Stunden</div>
+          </div>
+          <div class="calculated-column">
+            <div class="calculated-label">Endzeit</div>
+            <div class="calculated-value">{{ formatTime(calculatedHours) }}</div>
+            <div class="calculated-subvalue">{{ calculatedHours.toFixed(2) }} Stunden</div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Notes -->
+    <ion-item class="form-item">
+      <ion-textarea
+        [(ngModel)]="notes"
+        placeholder="Notizen (optional)..."
+        rows="4"
+        aria-label="Notizen"
+      ></ion-textarea>
+    </ion-item>
+
+    <!-- Save Button -->
+    <ion-button
+      expand="block"
+      size="large"
+      (click)="saveEntry()"
+      class="save-button"
+    >
+      <i class="fas fa-check-circle" slot="start" style="margin-right: 8px;"></i>
+      {{ isEditMode ? 'Aktualisieren' : 'Speichern' }}
+    </ion-button>
+
+    <!-- Delete Button (only in edit mode) -->
+    <ion-button
+      *ngIf="isEditMode"
+      expand="block"
+      size="large"
+      (click)="deleteEntry()"
+      color="danger"
+      fill="outline"
+      class="delete-button"
+    >
+      <i class="fas fa-trash" slot="start" style="margin-right: 8px;"></i>
+      Löschen
+    </ion-button>
+  </div>
+</ion-content>
+

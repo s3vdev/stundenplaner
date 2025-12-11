@@ -1,0 +1,19 @@
+<ion-list>
+  <ion-list-header>
+    <ion-label>Export-Format</ion-label>
+  </ion-list-header>
+  
+  <ion-item>
+    <ion-select [(ngModel)]="selectedFormat" interface="popover" label="Format" aria-label="Format">
+      <ion-select-option value="csv">CSV</ion-select-option>
+      <ion-select-option value="json">JSON</ion-select-option>
+      <ion-select-option value="pdf">PDF</ion-select-option>
+    </ion-select>
+  </ion-item>
+  
+  <ion-item>
+    <ion-button expand="block" (click)="export()">Exportieren</ion-button>
+    <ion-button expand="block" fill="clear" (click)="cancel()">Abbrechen</ion-button>
+  </ion-item>
+</ion-list>
+

@@ -1,0 +1,93 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Übersicht & Statistiken</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showExportOptions($event)">
+        <i class="fas fa-download"></i>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="overview-content">
+  <!-- Period Selector -->
+  <ion-segment [(ngModel)]="selectedPeriod" (ionChange)="onPeriodChange()" class="period-selector">
+    <ion-segment-button value="all">
+      <ion-label>Alle</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="week">
+      <ion-label>Woche</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="month">
+      <ion-label>Monat</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="year">
+      <ion-label>Jahr</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Total Hours Card -->
+  <ion-card class="total-hours-card">
+    <ion-card-content>
+      <div class="total-label">Gesamtstunden - {{ periodLabel }}</div>
+      <div class="total-value">{{ formatTime(totalHours) }}</div>
+      <div class="total-subvalue">{{ filteredEntries.length }} Eintrag{{ filteredEntries.length !== 1 ? 'e' : '' }}</div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Charts Container -->
+  <div class="charts-container">
+    <!-- Bar Chart -->
+    <ion-card class="chart-card">
+      <ion-card-content>
+        <canvas baseChart
+          [data]="barChartData"
+          [options]="barChartOptions"
+          [type]="barChartType">
+        </canvas>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Pie Chart -->
+    <ion-card class="chart-card">
+      <ion-card-content>
+        <canvas baseChart
+          [data]="pieChartData"
+          [options]="pieChartOptions"
+          [type]="pieChartType">
+        </canvas>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Entries List -->
+  <div class="entries-section">
+    <h2 class="section-title">Einträge</h2>
+    <ion-list *ngIf="filteredEntries.length > 0">
+      <ion-item-sliding *ngFor="let entry of filteredEntries">
+        <ion-item button (click)="navigateToEntry(entry.id)" class="entry-item">
+          <ion-label>
+            <h2>{{ formatFullDate(entry.date) }}</h2>
+            <p>{{ entry.startTime }} - {{ entry.endTime }} • {{ formatTime(entry.totalHours) }}</p>
+            <p *ngIf="entry.notes" class="notes">{{ entry.notes }}</p>
+          </ion-label>
+          <i class="fas fa-chevron-right" slot="end"></i>
+        </ion-item>
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="deleteEntry(entry, $event)">
+            <i class="fas fa-trash"></i>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+
+    <div class="empty-state" *ngIf="filteredEntries.length === 0">
+      <i class="fas fa-chart-bar empty-icon"></i>
+      <p>Keine Einträge für diesen Zeitraum</p>
+    </div>
+  </div>
+</ion-content>
+

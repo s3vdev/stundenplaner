@@ -1,0 +1,11 @@
+{
+  "name": "stundenplaner",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular",
+  "serve": {
+    "open": true
+  }
+}
+
